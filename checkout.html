@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Nexora Mart</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='18'>N</text></svg>" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --navy-color: #0f172a;
+            --text-color: #334155;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --bg-light: #f8fafc;
+            --white-color: #ffffff;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-color);
+            background: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .site-header {
+            background: var(--white-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+        }
+
+        .header-logo img {
+            height: 46px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .secure-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .back-link {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Steps */
+        .checkout-steps {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 0 12px;
+            font-size: 13.5px;
+            color: var(--muted-color);
+            flex-wrap: wrap;
+        }
+
+        .checkout-steps strong {
+            color: var(--navy-color);
+        }
+
+        /* Main Layout */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy-color);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--navy-color);
+            background: var(--white-color);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Delivery & Payment Radio Options */
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .option-card:hover {
+            border-color: #a5b4fc;
+        }
+
+        .option-card.selected {
+            border-color: var(--primary-color);
+            background: #f5f7ff;
+        }
+
+        .option-card input[type="radio"] {
+            margin-top: 4px;
+            accent-color: var(--primary-color);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .option-body {
+            flex: 1;
+        }
+
+        .option-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--navy-color);
+            font-size: 14.5px;
+        }
+
+        .option-sub {
+            font-size: 12.5px;
+            color: var(--muted-color);
+            margin-top: 3px;
+        }
+
+        .payment-extra {
+            margin-top: 14px;
+            padding: 16px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: none;
+        }
+
+        .payment-extra.visible {
+            display: block;
+        }
+
+        /* Order Summary */
+        .summary-sticky {
+            position: sticky;
+            top: 88px;
+        }
+
+        .summary-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .summary-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-light);
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .summary-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .summary-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .summary-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--navy-color);
+            margin-bottom: 4px;
+        }
+
+        .summary-qty-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .mini-qty-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-light);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .summary-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .promo-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .promo-row input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 13.5px;
+            outline: none;
+        }
+
+        .promo-row button {
+            padding: 0 16px;
+            border: none;
+            background: var(--navy-color);
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .totals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy-color);
+            margin-bottom: 18px;
+        }
+
+        .grand-total span:last-child {
+            color: var(--primary-color);
+        }
+
+        .place-order-btn {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 15.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .place-order-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Confirmation Screen */
+        .confirmation-card {
+            display: none;
+            max-width: 640px;
+            margin: 36px auto 64px;
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .confirmation-card.visible {
+            display: block;
+        }
+
+        .check-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #ecfdf5;
+            color: #059669;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .confirm-details {
+            text-align: left;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin: 20px 0 24px;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .site-footer {
+            background: var(--white-color);
+            border-top: 1px solid var(--border-color);
+            padding: 22px 0;
+            font-size: 13px;
+            color: var(--muted-color);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            .summary-sticky {
+                position: static;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .secure-pill {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="header-logo">
+                    <img src="logo.png" alt="Nexora Mart" />
+                </a>
+                <span class="secure-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Secure Checkout
+                </span>
+                <a href="index.html" class="back-link">&larr; Back to Store</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="checkoutMain">
+            <div class="checkout-steps">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="product.html" id="backToProductLink">Product</a>
+                <span>/</span>
+                <strong>Checkout</strong>
+            </div>
+
+            <form id="checkoutForm" onsubmit="placeOrder(event)">
+                <div class="checkout-grid">
+                    <!-- Left Column -->
+                    <div>
+                        <!-- 1. Parcel Receive Address -->
+                        <div class="card">
+                            <h2 class="card-title">
+                                <span class="step-num">1</span>
+                                Parcel Receive Address
+                            </h2>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Receiver Full Name *</label>
+                                    <input type="text" id="fullName" required placeholder="e.g. John Doe" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Mobile Number *</label>
+                                    <input type="tel" id="phone" required placeholder="e.g. +1 (347) 555-0192" />
+                                </div>
+                                <div class="form-group full">
+                                    <label for="email">Email Address (for order updates)</label>
+                                    <input type="email" id="email" placeholder="you@example.com" />
+                                </div>
+                                <div class="form-group full">
+                                    <label for="street">Street Address / House &amp; Apt *</label>
+                                    <input type="text" id="street" required placeholder="House #, Street Name, Apt / Suite" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" required placeholder="e.g. Brooklyn" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State / Area *</label>
+                                    <input type="text" id="state" required placeholder="e.g. New York" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip">ZIP / Postal Code *</label>
+                                    <input type="text" id="zip" required placeholder="e.g. 11229" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Country *</label>
+                                    <select id="country" required>
+                                        <option value="United States" selected>United States</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="Bangladesh">Bangladesh</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full">
+                                    <label for="notes">Delivery Instructions (Optional)</label>
+                                    <textarea id="notes" rows="2" placeholder="Gate code, drop-off spot, preferred delivery time..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Delivery Method -->
+                        <div class="card">
+                            <h2 class="card-title">
+                                <span class="step-num">2</span>
+                                Parcel Delivery Method
+                            </h2>
+                            <div class="option-list" id="shippingOptions">
+                                <label class="option-card selected">
+                                    <input type="radio" name="shipping" value="standard" checked onchange="selectShipping(this)" />
+                                    <div class="option-body">
+                                        <div class="option-head">
+                                            <span>Standard Doorstep Delivery</span>
+                                            <span id="standardCostLabel">$5</span>
+                                        </div>
+                                        <div class="option-sub">3–5 business days (Free on orders over $150)</div>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="shipping" value="express" onchange="selectShipping(this)" />
+                                    <div class="option-body">
+                                        <div class="option-head">
+                                            <span>Express Priority Shipping</span>
+                                            <span>$15</span>
+                                        </div>
+                                        <div class="option-sub">1–2 business days with priority tracking</div>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="shipping" value="pickup" onchange="selectShipping(this)" />
+                                    <div class="option-body">
+                                        <div class="option-head">
+                                            <span>Store Pickup (Brooklyn, NY)</span>
+                                            <span>Free</span>
+                                        </div>
+                                        <div class="option-sub">Pick up at 72 dare ct Brooklyn New York 11229</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 3. Payment Method -->
+                        <div class="card">
+                            <h2 class="card-title">
+                                <span class="step-num">3</span>
+                                Payment Method
+                            </h2>
+                            <div class="option-list" id="paymentOptions">
+                                <label class="option-card selected">
+                                    <input type="radio" name="payment" value="Cash on Delivery" checked onchange="selectPayment(this)" />
+                                    <div class="option-body">
+                                        <div class="option-head">
+                                            <span>Cash on Delivery (COD)</span>
+                                            <span style="font-size:12px;color:#059669;">Most Popular</span>
+                                        </div>
+                                        <div class="option-sub">Pay in cash when your parcel arrives at your address</div>
+                                    </div>
+                                </label>
+
+                                <label class="option-card">
+                                    <input type="radio" name="payment" value="Credit / Debit Card" onchange="selectPayment(this)" />
+                                    <div class="option-body">
+                                        <div class="option-head">
+                                            <span>Credit / Debit Card</span>
+                                            <span style="font-size:12px;color:var(--muted-color);">Visa • Mastercard • Amex</span>
+                                        </div>
+                                        <div class="option-sub">Encrypted card payment</div>
+                                    </div>
+                                </label>
+
+                                <div class="payment-extra" id="cardFields">
+                                    <div class="form-grid">
+                                        <div class="form-group full">
+                                            <label for="cardNum">Card Number</label>
+                                            <input type="text" id="cardNum" maxlength="19" placeholder="1234 5678 9012 3456" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cardExp">Expiry (MM/YY)</label>
+                                            <input type="text" id="cardExp" maxlength="5" placeholder="08/28" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cardCvv">CVV</label>
+                                            <input type="password" id="cardCvv" maxlength="4" placeholder="123" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <label class="option-card">
+                                    <input type="radio" name="payment" value="PayPal / Digital Wallet" onchange="selectPayment(this)" />
+                                    <div class="option-body">
+                                        <div class="option-head">
+                                            <span>PayPal / Digital Wallet</span>
+                                            <span style="font-size:12px;color:var(--primary-color);">Instant</span>
+                                        </div>
+                                        <div class="option-sub">Pay securely via PayPal, Apple Pay, or Google Pay</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Order Summary -->
+                    <div class="summary-sticky">
+                        <div class="card">
+                            <h2 class="card-title">Order Summary</h2>
+
+                            <div class="summary-item">
+                                <div class="summary-img">
+                                    <img id="sumImg" src="" alt="Product" />
+                                </div>
+                                <div class="summary-info">
+                                    <div class="summary-name" id="sumName">Product</div>
+                                    <div style="font-size:13px;color:var(--muted-color);">Unit price: <strong id="sumUnitPrice">$0</strong></div>
+                                    <div class="summary-qty-row">
+                                        <button type="button" class="mini-qty-btn" onclick="updateQty(-1)">-</button>
+                                        <span id="sumQty" style="font-weight:700;font-size:14px;min-width:20px;text-align:center;">1</span>
+                                        <button type="button" class="mini-qty-btn" onclick="updateQty(1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="summary-price" id="sumLineTotal">$0</div>
+                            </div>
+
+                            <div class="promo-row">
+                                <input type="text" id="promoInput" placeholder="Promo code (try NEXORA10)" />
+                                <button type="button" onclick="applyPromo()">Apply</button>
+                            </div>
+                            <p id="promoMsg" style="font-size:12.5px;margin-bottom:12px;display:none;"></p>
+
+                            <div class="totals-list">
+                                <div class="total-row">
+                                    <span>Subtotal</span>
+                                    <strong id="subTotalText">$0</strong>
+                                </div>
+                                <div class="total-row">
+                                    <span>Shipping</span>
+                                    <strong id="shippingText">$0</strong>
+                                </div>
+                                <div class="total-row" id="discountRow" style="display:none;color:#059669;">
+                                    <span>Promo Discount (10%)</span>
+                                    <strong id="discountText">-$0</strong>
+                                </div>
+                            </div>
+
+                            <div class="grand-total">
+                                <span>Total</span>
+                                <span id="grandTotalText">$0</span>
+                            </div>
+
+                            <button type="submit" class="place-order-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                                Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Order Confirmation -->
+        <div class="confirmation-card" id="confirmScreen">
+            <div class="check-circle">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h1 style="font-size:24px;color:var(--navy-color);margin-bottom:8px;">Order Placed Successfully!</h1>
+            <p style="color:var(--muted-color);font-size:14.5px;">Thank you for shopping with Nexora Mart. Your parcel is being prepared.</p>
+
+            <div class="confirm-details" id="confirmDetails"></div>
+
+            <a href="index.html" class="place-order-btn" style="max-width:260px;margin:0 auto;text-decoration:none;">
+                Continue Shopping
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span>Copyright &copy; 2026 Nexora Mart</span>
+                <span>72 dare ct Brooklyn New York 11229</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const product = {
+            name: (params.get("name") || "Brown Leather Belt Watch").trim(),
+            price: Number(params.get("price")) || 89,
+            img: params.get("img") || "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp"
+        };
+
+        let qty = Math.max(1, parseInt(params.get("qty"), 10) || 1);
+        let shippingType = "standard";
+        let paymentMethod = "Cash on Delivery";
+        let discountPct = 0;
+
+        document.getElementById("backToProductLink").href = "product.html?name=" + encodeURIComponent(product.name);
+        document.getElementById("sumImg").src = product.img;
+        document.getElementById("sumName").textContent = product.name;
+        document.getElementById("sumUnitPrice").textContent = fmt(product.price);
+
+        function fmt(n) {
+            return "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function getShippingCost(subtotal) {
+            if (shippingType === "pickup") return 0;
+            if (shippingType === "express") return 15;
+            return subtotal >= 150 ? 0 : 5;
+        }
+
+        function renderTotals() {
+            const subtotal = product.price * qty;
+            const shipping = getShippingCost(subtotal);
+            const discount = Math.round(subtotal * discountPct);
+            const total = Math.max(0, subtotal - discount + shipping);
+
+            document.getElementById("sumQty").textContent = qty;
+            document.getElementById("sumLineTotal").textContent = fmt(subtotal);
+            document.getElementById("subTotalText").textContent = fmt(subtotal);
+            document.getElementById("standardCostLabel").textContent = subtotal >= 150 ? "Free" : "$5";
+            document.getElementById("shippingText").textContent = shipping === 0 ? "Free" : fmt(shipping);
+
+            const discRow = document.getElementById("discountRow");
+            if (discount > 0) {
+                discRow.style.display = "flex";
+                document.getElementById("discountText").textContent = "-" + fmt(discount);
+            } else {
+                discRow.style.display = "none";
+            }
+
+            document.getElementById("grandTotalText").textContent = fmt(total);
+        }
+
+        function updateQty(delta) {
+            qty = Math.max(1, Math.min(20, qty + delta));
+            renderTotals();
+        }
+
+        function selectShipping(radio) {
+            shippingType = radio.value;
+            document.querySelectorAll("#shippingOptions .option-card").forEach(c => c.classList.remove("selected"));
+            radio.closest(".option-card").classList.add("selected");
+            renderTotals();
+        }
+
+        function selectPayment(radio) {
+            paymentMethod = radio.value;
+            document.querySelectorAll("#paymentOptions .option-card").forEach(c => c.classList.remove("selected"));
+            radio.closest(".option-card").classList.add("selected");
+
+            const cardExtra = document.getElementById("cardFields");
+            const isCard = paymentMethod === "Credit / Debit Card";
+            cardExtra.classList.toggle("visible", isCard);
+            ["cardNum", "cardExp", "cardCvv"].forEach(id => {
+                document.getElementById(id).required = isCard;
+            });
+        }
+
+        function applyPromo() {
+            const code = document.getElementById("promoInput").value.trim().toUpperCase();
+            const msg = document.getElementById("promoMsg");
+            msg.style.display = "block";
+            if (code === "NEXORA10") {
+                discountPct = 0.10;
+                msg.style.color = "#059669";
+                msg.textContent = "Promo NEXORA10 applied (10% off)!";
+            } else {
+                discountPct = 0;
+                msg.style.color = "#ef4444";
+                msg.textContent = "Invalid promo code. Try NEXORA10.";
+            }
+            renderTotals();
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            const orderId = "NX-" + Math.floor(100000 + Math.random() * 900000);
+            const receiver = document.getElementById("fullName").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const address = [
+                document.getElementById("street").value.trim(),
+                document.getElementById("city").value.trim(),
+                document.getElementById("state").value.trim(),
+                document.getElementById("zip").value.trim(),
+                document.getElementById("country").value
+            ].filter(Boolean).join(", ");
+            const total = document.getElementById("grandTotalText").textContent;
+
+            document.getElementById("confirmDetails").innerHTML = `
+                <div><strong>Order ID:</strong> ${orderId}</div>
+                <div><strong>Item:</strong> ${qty} &times; ${product.name}</div>
+                <div><strong>Receiver:</strong> ${receiver} (${phone})</div>
+                <div><strong>Parcel Receive Address:</strong> ${address}</div>
+                <div><strong>Payment Method:</strong> ${paymentMethod}</div>
+                <div><strong>Total Amount:</strong> <span style="color:var(--primary-color);font-weight:800;">${total}</span></div>
+            `;
+
+            document.getElementById("checkoutMain").style.display = "none";
+            document.getElementById("confirmScreen").classList.add("visible");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        renderTotals();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details - Nexora Mart</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='18'>N</text></svg>" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --navy-color: #0f172a;
+            --text-color: #334155;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --bg-light: #f8fafc;
+            --white-color: #ffffff;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --star-color: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-color);
+            background: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .site-header {
+            background: var(--white-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+        }
+
+        .header-logo img {
+            height: 46px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 520px;
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 999px;
+            padding: 4px 8px 4px 18px;
+            border: 1px solid transparent;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .header-search:focus-within {
+            background: var(--white-color);
+            border-color: var(--primary-color);
+        }
+
+        .header-search input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            color: var(--navy-color);
+            padding: 8px 0;
+        }
+
+        .header-search button {
+            border: none;
+            background: var(--primary-color);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .header-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy-color);
+            position: relative;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .header-action-btn svg {
+            margin-bottom: 3px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+        }
+
+        .header-nav {
+            background: var(--navy-color);
+            color: #fff;
+        }
+
+        .header-nav-list {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            list-style: none;
+            overflow-x: auto;
+            padding: 11px 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .header-nav-list a:hover {
+            color: #a5b4fc;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-bar {
+            padding: 16px 0 8px;
+            font-size: 13px;
+            color: var(--muted-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-bar a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Product Main Card */
+        .product-view-card {
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 36px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .gallery-box {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .main-image-wrap {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            height: 430px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-image-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image-wrap:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-flag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .thumb-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .thumb-btn {
+            width: 74px;
+            height: 74px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-light);
+            padding: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s;
+        }
+
+        .thumb-btn.active,
+        .thumb-btn:hover {
+            border-color: var(--primary-color);
+        }
+
+        .thumb-btn img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Product Info */
+        .product-category-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: #eef2ff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--navy-color);
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+        }
+
+        .stars {
+            display: inline-flex;
+            gap: 2px;
+            color: var(--star-color);
+        }
+
+        .stock-pill {
+            background: #ecfdf5;
+            color: #059669;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-left: auto;
+        }
+
+        .price-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .old-price {
+            font-size: 17px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .save-badge {
+            background: #fef2f2;
+            color: var(--danger-color);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .short-desc {
+            font-size: 14.5px;
+            color: var(--text-color);
+            margin-bottom: 22px;
+        }
+
+        /* Quantity + Action Buttons */
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 48px;
+        }
+
+        .qty-control button {
+            width: 42px;
+            height: 100%;
+            border: none;
+            background: var(--bg-light);
+            color: var(--navy-color);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-control button:hover {
+            background: #e2e8f0;
+        }
+
+        .qty-control input {
+            width: 50px;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy-color);
+            outline: none;
+        }
+
+        .btn-primary-solid,
+        .btn-outline {
+            height: 48px;
+            padding: 0 26px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline {
+            background: var(--white-color);
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+            flex: 1;
+            min-width: 155px;
+        }
+
+        .btn-outline:hover {
+            background: #eef2ff;
+        }
+
+        .btn-primary-solid {
+            background: var(--primary-color);
+            border: 1.5px solid var(--primary-color);
+            color: #fff;
+            flex: 1;
+            min-width: 155px;
+        }
+
+        .btn-primary-solid:hover {
+            background: var(--primary-hover);
+        }
+
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 18px;
+        }
+
+        .perk-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-color);
+        }
+
+        .perk-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #eef2ff;
+            color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Tabs Section */
+        .details-tabs-card {
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin-top: 24px;
+            overflow: hidden;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-light);
+            padding: 0 24px;
+            gap: 28px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: none;
+            padding: 16px 4px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--muted-color);
+            cursor: pointer;
+            border-bottom: 2.5px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-panel {
+            padding: 24px 28px;
+            display: none;
+            font-size: 14.5px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .specs-table th {
+            width: 220px;
+            color: var(--muted-color);
+            font-weight: 600;
+            background: var(--bg-light);
+        }
+
+        /* Related Products */
+        .related-section {
+            margin: 36px 0 48px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy-color);
+            margin-bottom: 18px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .rel-card {
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .rel-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .rel-card-img {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .rel-card-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .rel-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy-color);
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 42px;
+        }
+
+        .rel-card-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-top: auto;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--white-color);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0 24px;
+            font-size: 13.5px;
+            color: var(--muted-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .footer-col h4 {
+            color: var(--navy-color);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Toast & Order Modal */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--navy-color);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9998;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-card h3 {
+            font-size: 19px;
+            color: var(--navy-color);
+            margin-bottom: 14px;
+        }
+
+        .modal-field {
+            margin-bottom: 12px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .modal-field input,
+        .modal-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .product-view-card {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .main-image-wrap {
+                height: 320px;
+            }
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .header-search {
+                display: none;
+            }
+            .perks-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="header-logo">
+                    <img src="logo.png" alt="Nexora Mart" />
+                </a>
+
+                <form class="header-search" onsubmit="handleHeaderSearch(event)">
+                    <input type="text" id="headerSearchInput" placeholder="Search products in Nexora Mart..." />
+                    <button type="submit" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                </form>
+
+                <div class="header-actions">
+                    <a href="index.html" class="header-action-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>Home</span>
+                    </a>
+                    <button type="button" class="header-action-btn" onclick="showToast('Wishlist updated!')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span>Wishlist</span>
+                    </button>
+                    <button type="button" class="header-action-btn" onclick="showToast('Cart has ' + cartCount + ' item(s)')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                        <span>Cart</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <div class="container">
+                <ul class="header-nav-list">
+                    <li><a href="index.html">Offer Zone</a></li>
+                    <li><a href="index.html">Electronics</a></li>
+                    <li><a href="index.html">Fashion &amp; Apparel</a></li>
+                    <li><a href="index.html">Watches</a></li>
+                    <li><a href="index.html">Bags &amp; Shoes</a></li>
+                    <li><a href="index.html">Home &amp; Kitchen</a></li>
+                    <li><a href="index.html">Beauty &amp; Care</a></li>
+                    <li><a href="index.html">New Arrivals</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb-bar">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span id="crumbCategory">Products</span>
+            <span>/</span>
+            <strong id="crumbName" style="color: var(--navy-color);">Loading...</strong>
+        </div>
+
+        <section class="product-view-card">
+            <div class="gallery-box">
+                <div class="main-image-wrap">
+                    <span class="product-flag" id="productBadge" style="display:none;"></span>
+                    <img id="mainProductImg" src="" alt="Product Image" />
+                </div>
+                <div class="thumb-row" id="thumbRow"></div>
+            </div>
+
+            <div>
+                <span class="product-category-tag" id="productCategory">Electronics</span>
+                <h1 class="product-title" id="productTitle">Product Name</h1>
+
+                <div class="rating-row">
+                    <div class="stars" aria-label="5 out of 5 stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <span id="ratingText">4.9 (128 Reviews)</span>
+                    <span class="stock-pill" id="stockStatus">In Stock</span>
+                </div>
+
+                <div class="price-box">
+                    <span class="current-price" id="currentPrice">$0</span>
+                    <span class="old-price" id="oldPrice" style="display:none;"></span>
+                    <span class="save-badge" id="saveBadge" style="display:none;"></span>
+                </div>
+
+                <p class="short-desc" id="shortDesc"></p>
+
+                <div class="action-row">
+                    <div class="qty-control">
+                        <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity">-</button>
+                        <input type="text" id="qtyInput" value="1" readonly />
+                        <button type="button" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button type="button" class="btn-outline" onclick="addToCart()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Add To Cart
+                    </button>
+                    <button type="button" class="btn-primary-solid" onclick="openOrderModal()">
+                        Buy Now
+                    </button>
+                </div>
+
+                <div class="perks-grid">
+                    <div class="perk-item">
+                        <span class="perk-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </span>
+                        <span>Fast US Shipping from Brooklyn, NY</span>
+                    </div>
+                    <div class="perk-item">
+                        <span class="perk-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </span>
+                        <span>100% Authentic &amp; Quality Checked</span>
+                    </div>
+                    <div class="perk-item">
+                        <span class="perk-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        </span>
+                        <span>7-Day Easy Return Policy</span>
+                    </div>
+                    <div class="perk-item">
+                        <span class="perk-icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </span>
+                        <span>Cash on Delivery &amp; Card Accepted</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-tabs-card">
+            <div class="tabs-header">
+                <button type="button" class="tab-btn active" onclick="switchTab('desc', this)">Description</button>
+                <button type="button" class="tab-btn" onclick="switchTab('specs', this)">Specifications</button>
+                <button type="button" class="tab-btn" onclick="switchTab('reviews', this)">Customer Reviews</button>
+            </div>
+            <div id="tab-desc" class="tab-panel active">
+                <p id="fullDesc"></p>
+            </div>
+            <div id="tab-specs" class="tab-panel">
+                <table class="specs-table" id="specsTable"></table>
+            </div>
+            <div id="tab-reviews" class="tab-panel">
+                <p style="margin-bottom: 12px;"><strong>Ahmod Al Kamran</strong> — ★★★★★<br /><span style="color: var(--muted-color);">"Great build quality and super fast delivery from Nexora Mart!"</span></p>
+                <p><strong>Ayesha Khan</strong> — ★★★★★<br /><span style="color: var(--muted-color);">"Exactly as described, well packaged and authentic."</span></p>
+            </div>
+        </section>
+
+        <section class="related-section">
+            <h2 class="section-title">Related Products</h2>
+            <div class="related-grid" id="relatedGrid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="logo.png" alt="Nexora Mart" style="height:48px;width:auto;margin-bottom:12px;display:block;" />
+                    <p style="margin-bottom:12px;">Nexora Mart is a modern e-commerce platform dedicated to delivering quality electronics, fashion, home essentials, and lifestyle products.</p>
+                    <p style="display:flex;align-items:center;gap:6px;color:var(--navy-color);font-weight:600;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        72 dare ct Brooklyn New York 11229
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="index.html">About Us</a></li>
+                        <li><a href="index.html">Contact Us</a></li>
+                        <li><a href="index.html">Terms &amp; Conditions</a></li>
+                        <li><a href="index.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop By</h4>
+                    <ul>
+                        <li><a href="index.html">Electronics</a></li>
+                        <li><a href="index.html">Watches</a></li>
+                        <li><a href="index.html">Fashion &amp; Apparel</a></li>
+                        <li><a href="index.html">Home &amp; Kitchen</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="index.html">Order Tracking</a></li>
+                        <li><a href="index.html">Shipping Info</a></li>
+                        <li><a href="index.html">Return Policy</a></li>
+                        <li><a href="index.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Copyright &copy; 2026 Nexora Mart</span>
+                <a href="index.html" style="color:var(--primary-color);font-weight:700;">&larr; Back to Storefront</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toastBox"></div>
+
+    <div class="modal-backdrop" id="orderModal">
+        <div class="modal-card">
+            <h3>Quick Checkout</h3>
+            <p id="modalSummary" style="font-size:13.5px;color:var(--muted-color);margin-bottom:14px;"></p>
+            <form onsubmit="submitQuickOrder(event)">
+                <div class="modal-field">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="John Doe" />
+                </div>
+                <div class="modal-field">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="+1 (555) 012-3456" />
+                </div>
+                <div class="modal-field">
+                    <label>Delivery Address</label>
+                    <textarea rows="2" required placeholder="Street, City, State, ZIP"></textarea>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:16px;">
+                    <button type="button" class="btn-outline" onclick="closeOrderModal()" style="min-width:0;">Cancel</button>
+                    <button type="submit" class="btn-primary-solid" style="min-width:0;">Confirm Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const catalog = [
+            { name: "iPhone 5s Smartphone", cat: "Smartphones", price: 129, old: 149, badge: "Best Selling", img: "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/thumbnail.webp" },
+            { name: "iPhone 6 Smartphone", cat: "Smartphones", price: 149, old: 169, badge: "Best Selling", img: "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/thumbnail.webp" },
+            { name: "iPhone X Smartphone", cat: "Smartphones", price: 249, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/thumbnail.webp" },
+            { name: "iPhone 13 Pro", cat: "Smartphones", price: 649, old: 699, badge: "PRE ORDER", img: "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp" },
+            { name: "Apple MacBook Pro 14 Inch Space Grey", cat: "Laptops", price: 1599, old: 1749, badge: "Featured", img: "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp" },
+            { name: "Asus Zenbook Pro Dual Screen Laptop", cat: "Laptops", price: 1399, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp" },
+            { name: "iPad Mini 2021 Starlight", cat: "Tablets", price: 449, old: 499, badge: "Popular", img: "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp" },
+            { name: "Samsung Galaxy Tab S8 Plus Grey", cat: "Tablets", price: 699, old: 799, badge: "", img: "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp" },
+            { name: "Amazon Echo Plus", cat: "Smart Audio", price: 99, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp" },
+            { name: "Apple Airpods", cat: "Smart Audio", price: 129, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp" },
+            { name: "Brown Leather Belt Watch", cat: "Watches", price: 89, old: 109, badge: "Best Selling", img: "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp" },
+            { name: "Longines Master Collection Watch", cat: "Watches", price: 2150, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/mens-watches/longines-master-collection/thumbnail.webp" },
+            { name: "IWC Ingenieur Automatic Steel Watch", cat: "Watches", price: 4850, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/mens-watches/iwc-ingenieur-automatic-steel/thumbnail.webp" },
+            { name: "Rolex Cellini Moonphase Watch", cat: "Watches", price: 12500, old: 0, badge: "Luxury", img: "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-moonphase/thumbnail.webp" },
+            { name: "Nike Air Jordan 1 Red And Black", cat: "Footwear", price: 180, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/thumbnail.webp" },
+            { name: "Nike Baseball Cleats", cat: "Footwear", price: 95, old: 115, badge: "", img: "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/thumbnail.webp" },
+            { name: "Blue Women's Handbag", cat: "Bags & Luggage", price: 68, old: 80, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/thumbnail.webp" },
+            { name: "Heshe Women's Leather Bag", cat: "Bags & Luggage", price: 85, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/thumbnail.webp" },
+            { name: "Blue & Black Check Shirt", cat: "Fashion & Apparel", price: 38, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp" },
+            { name: "Gigabyte Aorus Men T-Shirt", cat: "Fashion & Apparel", price: 28, old: 35, badge: "", img: "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/thumbnail.webp" },
+            { name: "Black & Brown Slipper", cat: "Footwear", price: 24, old: 30, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-shoes/black-&-brown-slipper/thumbnail.webp" },
+            { name: "Calvin Klein Heel Shoes", cat: "Footwear", price: 119, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/thumbnail.webp" },
+            { name: "Black Women's Evening Gown", cat: "Fashion & Apparel", price: 165, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/thumbnail.webp" },
+            { name: "Green Crystal Earring", cat: "Jewelry", price: 34, old: 42, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/thumbnail.webp" },
+            { name: "Green Oval Earring", cat: "Jewelry", price: 29, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/womens-jewellery/green-oval-earring/thumbnail.webp" },
+            { name: "Bamboo Spatula", cat: "Home & Kitchen", price: 9, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/kitchen-accessories/bamboo-spatula/thumbnail.webp" },
+            { name: "Black Aluminium Cup", cat: "Home & Kitchen", price: 14, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/kitchen-accessories/black-aluminium-cup/thumbnail.webp" },
+            { name: "Black Kitchen Whisk", cat: "Home & Kitchen", price: 12, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/kitchen-accessories/black-whisk/thumbnail.webp" },
+            { name: "Boxed Electric Blender", cat: "Home & Kitchen", price: 54, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/thumbnail.webp" },
+            { name: "Carbon Steel Wok", cat: "Home & Kitchen", price: 46, old: 55, badge: "", img: "https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/thumbnail.webp" },
+            { name: "Hanging Decoration Swing", cat: "Home Decor", price: 89, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/home-decoration/decoration-swing/thumbnail.webp" },
+            { name: "Family Tree Photo Frame", cat: "Home Decor", price: 22, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/thumbnail.webp" },
+            { name: "House Showpiece Plant", cat: "Home Decor", price: 26, old: 32, badge: "", img: "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/thumbnail.webp" },
+            { name: "Annibale Colombo Luxury Bed", cat: "Furniture", price: 1890, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-bed/thumbnail.webp" },
+            { name: "Annibale Colombo Modern Sofa", cat: "Furniture", price: 1290, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp" },
+            { name: "Essence Mascara Lash Princess", cat: "Beauty & Care", price: 7, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp" },
+            { name: "Eyeshadow Palette with Mirror", cat: "Beauty & Care", price: 24, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp" },
+            { name: "Velvet Setting Powder Canister", cat: "Beauty & Care", price: 18, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp" },
+            { name: "Classic Matte Red Lipstick", cat: "Beauty & Care", price: 16, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp" },
+            { name: "Calvin Klein CK One Fragrance", cat: "Fragrances", price: 48, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp" },
+            { name: "Chanel Coco Noir Eau De Parfum", cat: "Fragrances", price: 145, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/thumbnail.webp" },
+            { name: "Dior J'adore Perfume", cat: "Fragrances", price: 135, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/thumbnail.webp" },
+            { name: "Attitude Super Leaves Hand Soap", cat: "Personal Care", price: 11, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/skin-care/attitude-super-leaves-hand-soap/thumbnail.webp" },
+            { name: "Olay Ultra Moisture Shea Butter Body Wash", cat: "Personal Care", price: 10, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/thumbnail.webp" },
+            { name: "Vaseline Men Body and Face Lotion", cat: "Personal Care", price: 9, old: 0, badge: "", img: "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/thumbnail.webp" }
+        ];
+
+        const params = new URLSearchParams(window.location.search);
+        const queryName = (params.get("name") || "").trim();
+        let activeProduct = catalog.find(p => p.name.toLowerCase() === queryName.toLowerCase()) || {
+            name: queryName || catalog[3].name,
+            cat: params.get("cat") || "Featured Products",
+            price: Number(params.get("price")) || catalog[3].price,
+            old: Number(params.get("old")) || catalog[3].old,
+            badge: params.get("badge") || catalog[3].badge,
+            img: params.get("img") || catalog[3].img
+        };
+
+        let cartCount = Number(localStorage.getItem("nexora_cart_count") || 0);
+        document.getElementById("cartBadge").textContent = cartCount;
+
+        function fmt(n) {
+            return "$" + Number(n).toLocaleString("en-US");
+        }
+
+        function renderProduct(p) {
+            document.title = p.name + " - Nexora Mart";
+            document.getElementById("crumbCategory").textContent = p.cat;
+            document.getElementById("crumbName").textContent = p.name;
+            document.getElementById("productCategory").textContent = p.cat;
+            document.getElementById("productTitle").textContent = p.name;
+
+            const mainImg = document.getElementById("mainProductImg");
+            mainImg.src = p.img;
+            mainImg.alt = p.name;
+
+            const badgeEl = document.getElementById("productBadge");
+            if (p.badge) {
+                badgeEl.textContent = p.badge;
+                badgeEl.style.display = "inline-block";
+            } else {
+                badgeEl.style.display = "none";
+            }
+
+            document.getElementById("currentPrice").textContent = fmt(p.price);
+            const oldEl = document.getElementById("oldPrice");
+            const saveEl = document.getElementById("saveBadge");
+            if (p.old && p.old > p.price) {
+                const pct = Math.round(((p.old - p.price) / p.old) * 100);
+                oldEl.textContent = fmt(p.old);
+                oldEl.style.display = "inline";
+                saveEl.textContent = "Save " + pct + "%";
+                saveEl.style.display = "inline-block";
+            } else {
+                oldEl.style.display = "none";
+                saveEl.style.display = "none";
+            }
+
+            document.getElementById("shortDesc").textContent =
+                `Shop the authentic ${p.name} at Nexora Mart. Carefully inspected for quality and backed by our 7-day easy return guarantee with fast dispatch from Brooklyn, New York.`;
+            document.getElementById("fullDesc").textContent =
+                `The ${p.name} belongs to our curated ${p.cat} collection. Every order placed on Nexora Mart is packed securely at our Brooklyn, NY fulfillment center (72 dare ct Brooklyn New York 11229) and includes tracking updates from checkout to doorstep.`;
+
+            document.getElementById("specsTable").innerHTML = `
+                <tr><th>Product Name</th><td>${p.name}</td></tr>
+                <tr><th>Category</th><td>${p.cat}</td></tr>
+                <tr><th>Price</th><td>${fmt(p.price)} USD</td></tr>
+                <tr><th>Availability</th><td>In Stock (Ready to Ship)</td></tr>
+                <tr><th>Return Policy</th><td>7-Day Hassle-Free Return</td></tr>
+                <tr><th>Fulfillment</th><td>Nexora Mart — Brooklyn, NY 11229</td></tr>
+            `;
+
+            // Thumbnails
+            const thumbRow = document.getElementById("thumbRow");
+            thumbRow.innerHTML = "";
+            [p.img].forEach((src, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "thumb-btn" + (idx === 0 ? " active" : "");
+                btn.innerHTML = `<img src="${src}" alt="${p.name}" />`;
+                btn.onclick = () => {
+                    mainImg.src = src;
+                    document.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                };
+                thumbRow.appendChild(btn);
+            });
+
+            // Related products (same category first, then others)
+            const related = catalog.filter(item => item.name !== p.name && item.cat === p.cat)
+                .concat(catalog.filter(item => item.name !== p.name && item.cat !== p.cat))
+                .slice(0, 4);
+
+            const relGrid = document.getElementById("relatedGrid");
+            relGrid.innerHTML = related.map(r => `
+                <a class="rel-card" href="product.html?name=${encodeURIComponent(r.name)}">
+                    <div class="rel-card-img">
+                        <img src="${r.img}" alt="${r.name}" loading="lazy" />
+                    </div>
+                    <div class="rel-card-title">${r.name}</div>
+                    <div class="rel-card-price">${fmt(r.price)}</div>
+                </a>
+            `).join("");
+        }
+
+        function changeQty(delta) {
+            const input = document.getElementById("qtyInput");
+            const next = Math.max(1, Math.min(20, (parseInt(input.value, 10) || 1) + delta));
+            input.value = next;
+        }
+
+        function addToCart() {
+            const qty = parseInt(document.getElementById("qtyInput").value, 10) || 1;
+            cartCount += qty;
+            localStorage.setItem("nexora_cart_count", cartCount);
+            document.getElementById("cartBadge").textContent = cartCount;
+            showToast(`Added ${qty} × ${activeProduct.name} to cart`);
+        }
+
+        function openOrderModal() {
+            const qty = parseInt(document.getElementById("qtyInput").value, 10) || 1;
+            const url = "checkout.html?name=" + encodeURIComponent(activeProduct.name) +
+                "&qty=" + encodeURIComponent(qty) +
+                "&price=" + encodeURIComponent(activeProduct.price) +
+                "&img=" + encodeURIComponent(activeProduct.img);
+            window.location.href = url;
+        }
+
+        function closeOrderModal() {
+            document.getElementById("orderModal").classList.remove("open");
+        }
+
+        function submitQuickOrder(e) {
+            e.preventDefault();
+            closeOrderModal();
+            showToast("Order confirmed! Thank you for shopping with Nexora Mart.");
+        }
+
+        function switchTab(id, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("tab-" + id).classList.add("active");
+        }
+
+        function handleHeaderSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById("headerSearchInput").value.trim().toLowerCase();
+            if (!q) return;
+            const hit = catalog.find(item => item.name.toLowerCase().includes(q));
+            if (hit) {
+                window.location.href = "product.html?name=" + encodeURIComponent(hit.name);
+            } else {
+                showToast("No matching product found");
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            box.textContent = msg;
+            box.classList.add("show");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+        }
+
+        renderProduct(activeProduct);
+    </script>
+</body>
+</html>

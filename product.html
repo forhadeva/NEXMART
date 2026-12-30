@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Product Details - Nexora Mart</title>
+    <title>Product Details - primeusllc</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='18'>N</text></svg>" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -754,11 +754,11 @@
         <div class="container">
             <div class="header-top">
                 <a href="index.html" class="header-logo">
-                    <img src="logo.png" alt="Nexora Mart" />
+                    <img src="logo.png" alt="primeusllc" />
                 </a>
 
                 <form class="header-search" onsubmit="handleHeaderSearch(event)">
-                    <input type="text" id="headerSearchInput" placeholder="Search products in Nexora Mart..." />
+                    <input type="text" id="headerSearchInput" placeholder="Search products in primeusllc..." />
                     <button type="submit" aria-label="Search">
                         <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     </button>
@@ -896,7 +896,7 @@
                 <table class="specs-table" id="specsTable"></table>
             </div>
             <div id="tab-reviews" class="tab-panel">
-                <p style="margin-bottom: 12px;"><strong>Ahmod Al Kamran</strong> — ★★★★★<br /><span style="color: var(--muted-color);">"Great build quality and super fast delivery from Nexora Mart!"</span></p>
+                <p style="margin-bottom: 12px;"><strong>Ahmod Al Kamran</strong> — ★★★★★<br /><span style="color: var(--muted-color);">"Great build quality and super fast delivery from primeusllc!"</span></p>
                 <p><strong>Ayesha Khan</strong> — ★★★★★<br /><span style="color: var(--muted-color);">"Exactly as described, well packaged and authentic."</span></p>
             </div>
         </section>
@@ -911,8 +911,8 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <img src="logo.png" alt="Nexora Mart" style="height:48px;width:auto;margin-bottom:12px;display:block;" />
-                    <p style="margin-bottom:12px;">Nexora Mart is a modern e-commerce platform dedicated to delivering quality electronics, fashion, home essentials, and lifestyle products.</p>
+                    <img src="logo.png" alt="primeusllc" style="height:48px;width:auto;margin-bottom:12px;display:block;" />
+                    <p style="margin-bottom:12px;">primeusllc is a modern e-commerce platform dedicated to delivering quality electronics, fashion, home essentials, and lifestyle products.</p>
                     <p style="display:flex;align-items:center;gap:6px;color:var(--navy-color);font-weight:600;">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         72 dare ct Brooklyn New York 11229
@@ -947,7 +947,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>Copyright &copy; 2026 Nexora Mart</span>
+                <span>Copyright &copy; 2026 primeusllc</span>
                 <a href="index.html" style="color:var(--primary-color);font-weight:700;">&larr; Back to Storefront</a>
             </div>
         </div>
@@ -1048,7 +1048,7 @@
         }
 
         function renderProduct(p) {
-            document.title = p.name + " - Nexora Mart";
+            document.title = p.name + " - primeusllc";
             document.getElementById("crumbCategory").textContent = p.cat;
             document.getElementById("crumbName").textContent = p.name;
             document.getElementById("productCategory").textContent = p.cat;
@@ -1081,9 +1081,9 @@
             }
 
             document.getElementById("shortDesc").textContent =
-                `Shop the authentic ${p.name} at Nexora Mart. Carefully inspected for quality and backed by our 7-day easy return guarantee with fast dispatch from Brooklyn, New York.`;
+                `Shop the authentic ${p.name} at primeusllc. Carefully inspected for quality and backed by our 7-day easy return guarantee with fast dispatch from Brooklyn, New York.`;
             document.getElementById("fullDesc").textContent =
-                `The ${p.name} belongs to our curated ${p.cat} collection. Every order placed on Nexora Mart is packed securely at our Brooklyn, NY fulfillment center (72 dare ct Brooklyn New York 11229) and includes tracking updates from checkout to doorstep.`;
+                `The ${p.name} belongs to our curated ${p.cat} collection. Every order placed on primeusllc is packed securely at our Brooklyn, NY fulfillment center (72 dare ct Brooklyn New York 11229) and includes tracking updates from checkout to doorstep.`;
 
             document.getElementById("specsTable").innerHTML = `
                 <tr><th>Product Name</th><td>${p.name}</td></tr>
@@ -1091,7 +1091,7 @@
                 <tr><th>Price</th><td>${fmt(p.price)} USD</td></tr>
                 <tr><th>Availability</th><td>In Stock (Ready to Ship)</td></tr>
                 <tr><th>Return Policy</th><td>7-Day Hassle-Free Return</td></tr>
-                <tr><th>Fulfillment</th><td>Nexora Mart — Brooklyn, NY 11229</td></tr>
+                <tr><th>Fulfillment</th><td>primeusllc — Brooklyn, NY 11229</td></tr>
             `;
 
             // Thumbnails
@@ -1157,7 +1157,7 @@
         function submitQuickOrder(e) {
             e.preventDefault();
             closeOrderModal();
-            showToast("Order confirmed! Thank you for shopping with Nexora Mart.");
+            showToast("Order confirmed! Thank you for shopping with primeusllc.");
         }
 
         function switchTab(id, btn) {
